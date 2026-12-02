@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/b",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/b/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(images|css|js)/(.*)",
