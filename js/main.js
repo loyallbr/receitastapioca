@@ -18,14 +18,65 @@
   const closeDialogBtn = document.getElementById('closePage');
 
   if (pageTrack && prevPageBtn && nextPageBtn) {
-    const scrollPages = (direction) => {
+    const getStep = () => {
       const card = pageTrack.querySelector('.page-card');
-      const step = card ? card.getBoundingClientRect().width + 18 : 270;
-      pageTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
+      return card ? card.getBoundingClientRect().width + 18 : 266;
     };
 
-    prevPageBtn.addEventListener('click', () => scrollPages(-1));
-    nextPageBtn.addEventListener('click', () => scrollPages(1));
+    const scrollPages = (direction) => {
+      const step = getStep();
+      if (direction > 0 && pageTrack.scrollLeft + pageTrack.clientWidth >= pageTrack.scrollWidth - 8) {
+        pageTrack.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (direction < 0 && pageTrack.scrollLeft <= 8) {
+        pageTrack.scrollTo({ left: pageTrack.scrollWidth, behavior: 'smooth' });
+      } else {
+        pageTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
+      }
+    };
+
+    // Autoplay suave do carrossel de páginas reais
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let autoSlideTimer = null;
+    let isPaused = false;
+
+    const startAutoSlide = () => {
+      if (prefersReducedMotion || autoSlideTimer) return;
+      autoSlideTimer = window.setInterval(() => {
+        if (!isPaused && !(pageDialog && pageDialog.open)) {
+          scrollPages(1);
+        }
+      }, 2800);
+    };
+
+    const stopAutoSlide = () => {
+      if (autoSlideTimer) {
+        window.clearInterval(autoSlideTimer);
+        autoSlideTimer = null;
+      }
+    };
+
+    const restartAutoSlide = () => {
+      stopAutoSlide();
+      startAutoSlide();
+    };
+
+    prevPageBtn.addEventListener('click', () => {
+      scrollPages(-1);
+      restartAutoSlide();
+    });
+    nextPageBtn.addEventListener('click', () => {
+      scrollPages(1);
+      restartAutoSlide();
+    });
+
+    pageTrack.addEventListener('mouseenter', () => { isPaused = true; });
+    pageTrack.addEventListener('mouseleave', () => { isPaused = false; });
+    pageTrack.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+    pageTrack.addEventListener('touchend', () => {
+      window.setTimeout(() => { isPaused = false; }, 3500);
+    }, { passive: true });
+
+    startAutoSlide();
 
     if (pageDialog && dialogImage && closeDialogBtn) {
       pageTrack.querySelectorAll('.page-card button').forEach((btn) => {

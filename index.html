@@ -108,12 +108,16 @@
     .mechanism-quote{margin:0;padding:16px 24px;border-radius:var(--radius-md);background:rgba(255,252,247,0.09);border:1px solid rgba(255,252,247,0.2);font-size:clamp(17px,2.8vw,22px);font-weight:900;color:var(--lp-lime)}
 
     /* SEÇÃO 05 — DESEJO E VISUALIZAÇÃO DO RESULTADO */
-    .flavors-section{background-color:var(--lp-cream-soft);padding:64px 20px}
-    .flavors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1060px;margin:0 auto}
-    .flavor-card{background:var(--lp-white);border-radius:14px;overflow:hidden;border:1px solid #E8D9C8;box-shadow:0 8px 20px rgba(90,51,30,0.08);margin:0}
+    .flavors-section{background-color:var(--lp-cream-soft);padding:64px 0;overflow:hidden}
+    .flavors-marquee{width:100%;overflow:hidden;padding:8px 0 14px}
+    .flavors-track{display:flex;gap:18px;width:max-content;animation:flavorsSlide 32s linear infinite;will-change:transform}
+    .flavors-marquee:hover .flavors-track,.flavors-marquee:active .flavors-track{animation-play-state:paused}
+    @keyframes flavorsSlide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .flavor-card{width:248px;flex-shrink:0;background:var(--lp-white);border-radius:14px;overflow:hidden;border:1px solid #E8D9C8;box-shadow:0 8px 20px rgba(90,51,30,0.08);margin:0}
     .flavor-card img{width:100%;aspect-ratio:4 / 3;object-fit:cover}
     .flavor-card figcaption{padding:12px 14px;font-size:14px;font-weight:800;color:var(--lp-ink);text-align:center}
-    .flavors-highlight{margin:32px auto 0;max-width:700px;text-align:center;font-size:clamp(17px,2.8vw,22px);font-weight:800;color:var(--lp-primary)}
+    .flavors-highlight{margin:30px auto 0;max-width:700px;padding:0 20px;text-align:center;font-size:clamp(17px,2.8vw,22px);font-weight:800;color:var(--lp-primary)}
+    @media (prefers-reduced-motion:reduce){.flavors-track{animation:none}}
 
     /* SEÇÃO 06 — O QUE VOCÊ RECEBE + PRÉVIA DAS PÁGINAS REAIS */
     .receive-section{background-color:var(--lp-white);padding:64px 0 68px;overflow:hidden}
@@ -242,9 +246,9 @@
       .solution-box,.bonus-fit-card{text-align:center}
       .solution-highlights{text-align:left}
       .mechanism-steps,.receive-cards{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
-      .flavors-grid{grid-template-columns:repeat(2,1fr)}
     }
     @media (max-width:700px){
+      .flavor-card{width:210px}
       body{padding-bottom:84px}
       .hero{padding:20px 16px 46px}
       .hero__logo{height:42px}
@@ -486,15 +490,27 @@
           <p>Mais possibilidades para variar sem complicar sua rotina.</p>
         </div>
 
-        <div class="flavors-grid">
-          <figure class="flavor-card"><img src="images/queijo.webp" alt="Tapioca de queijo coalho" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Queijo coalho</figcaption></figure>
-          <figure class="flavor-card"><img src="images/frango.webp" alt="Tapioca de frango com requeijão" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Frango com requeijão</figcaption></figure>
-          <figure class="flavor-card"><img src="images/carne.webp" alt="Tapioca de carne de sol com queijo" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Carne de sol com queijo</figcaption></figure>
-          <figure class="flavor-card"><img src="images/ovo.webp" alt="Tapioca de ovo com queijo" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Ovo com queijo</figcaption></figure>
-          <figure class="flavor-card"><img src="images/banana.webp" alt="Tapioca de banana com canela" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Banana com canela</figcaption></figure>
-          <figure class="flavor-card"><img src="images/goiabada.webp" alt="Tapioca de goiabada com queijo" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Goiabada com queijo</figcaption></figure>
-          <figure class="flavor-card"><img src="images/coco.webp" alt="Tapioca de coco com leite condensado" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Coco com leite condensado</figcaption></figure>
-          <figure class="flavor-card"><img src="images/chocolate.webp" alt="Tapioca de chocolate" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Chocolate</figcaption></figure>
+        <div class="flavors-marquee" aria-label="Carrossel contínuo de sabores de tapioca">
+          <div class="flavors-track">
+            <!-- Conjunto 1 -->
+            <figure class="flavor-card"><img src="images/queijo.webp" alt="Tapioca de queijo coalho" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Queijo coalho</figcaption></figure>
+            <figure class="flavor-card"><img src="images/frango.webp" alt="Tapioca de frango com requeijão" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Frango com requeijão</figcaption></figure>
+            <figure class="flavor-card"><img src="images/carne.webp" alt="Tapioca de carne de sol com queijo" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Carne de sol com queijo</figcaption></figure>
+            <figure class="flavor-card"><img src="images/ovo.webp" alt="Tapioca de ovo com queijo" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Ovo com queijo</figcaption></figure>
+            <figure class="flavor-card"><img src="images/banana.webp" alt="Tapioca de banana com canela" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Banana com canela</figcaption></figure>
+            <figure class="flavor-card"><img src="images/goiabada.webp" alt="Tapioca de goiabada com queijo" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Goiabada com queijo</figcaption></figure>
+            <figure class="flavor-card"><img src="images/coco.webp" alt="Tapioca de coco com leite condensado" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Coco com leite condensado</figcaption></figure>
+            <figure class="flavor-card"><img src="images/chocolate.webp" alt="Tapioca de chocolate" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Chocolate</figcaption></figure>
+            <!-- Conjunto 2 (loop infinito suave) -->
+            <figure class="flavor-card" aria-hidden="true"><img src="images/queijo.webp" alt="" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Queijo coalho</figcaption></figure>
+            <figure class="flavor-card" aria-hidden="true"><img src="images/frango.webp" alt="" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Frango com requeijão</figcaption></figure>
+            <figure class="flavor-card" aria-hidden="true"><img src="images/carne.webp" alt="" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Carne de sol com queijo</figcaption></figure>
+            <figure class="flavor-card" aria-hidden="true"><img src="images/ovo.webp" alt="" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Ovo com queijo</figcaption></figure>
+            <figure class="flavor-card" aria-hidden="true"><img src="images/banana.webp" alt="" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Banana com canela</figcaption></figure>
+            <figure class="flavor-card" aria-hidden="true"><img src="images/goiabada.webp" alt="" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Goiabada com queijo</figcaption></figure>
+            <figure class="flavor-card" aria-hidden="true"><img src="images/coco.webp" alt="" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Coco com leite condensado</figcaption></figure>
+            <figure class="flavor-card" aria-hidden="true"><img src="images/chocolate.webp" alt="" loading="lazy" width="520" height="389" decoding="async" fetchpriority="low"><figcaption>Chocolate</figcaption></figure>
+          </div>
         </div>
 
         <p class="flavors-highlight">A mesma praticidade da tapioca, com muito mais possibilidades.</p>
@@ -940,6 +956,6 @@
     <img id="dialogImage" src="" alt="Página ampliada do e-book">
   </dialog>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>
