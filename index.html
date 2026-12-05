@@ -170,9 +170,7 @@
 
     .plan-basic{width:100%;max-width:390px;background:var(--lp-nude);border:1px solid var(--lp-nude-border);border-radius:var(--radius-md);padding:28px 24px;box-shadow:0 12px 30px rgba(90,51,30,0.12)}
     .plan-basic__title{margin:0 0 18px;text-align:center;font-size:24px;font-weight:900;text-transform:uppercase;color:var(--lp-ink)}
-    .plan-covers-basic{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:0 auto 20px}
-    .plan-covers-basic img:first-child{width:130px;border-radius:8px;box-shadow:0 10px 22px rgba(31,21,14,0.22)}
-    .plan-covers-basic img:last-child{width:92px;border-radius:8px;box-shadow:0 8px 18px rgba(31,21,14,0.18)}
+    .plan-basic__banner{width:100%;border-radius:12px;margin:0 auto 20px;box-shadow:0 10px 24px rgba(31,21,14,0.18)}
     .plan-list{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:10px}
     .plan-list li{display:flex;align-items:flex-start;gap:9px;font-size:15px;font-weight:600;line-height:1.4;color:var(--lp-ink)}
     .plan-list svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--lp-check)}
@@ -239,11 +237,29 @@
     .back-to-top{display:inline-block;margin-top:10px;color:var(--lp-lime);font-size:14px;font-weight:700}
     .back-to-top:hover{text-decoration:underline}
 
-    /* MODAL ZOOM E BARRA MOBILE */
+    /* MODAL ZOOM, UPSELL E BARRA MOBILE */
     .page-dialog{border:none;border-radius:16px;background:#1B120C;padding:12px;max-width:min(94vw,680px);max-height:92vh;box-shadow:0 24px 60px rgba(0,0,0,0.65)}
-    .page-dialog::backdrop{background:rgba(18,11,6,0.85)}
+    .page-dialog::backdrop,.upsell-dialog::backdrop{background:rgba(18,11,6,0.82)}
     .page-dialog img{max-height:84vh;width:auto;margin:0 auto;border-radius:10px}
     .page-dialog__close{position:fixed;top:16px;right:18px;width:44px;height:44px;border-radius:50%;background:var(--lp-white);color:var(--lp-ink);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+    .upsell-dialog{border:none;border-radius:18px;background:var(--lp-white);padding:0;width:min(94vw,490px);max-height:92vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,0.55);color:var(--lp-ink)}
+    .upsell-dialog__top{background:var(--lp-danger);color:var(--lp-white);padding:11px 44px 11px 16px;text-align:center;font-size:12px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;position:relative}
+    .upsell-dialog__close{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,0.22);color:var(--lp-white);font-size:20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+    .upsell-dialog__close:hover{background:rgba(0,0,0,0.38)}
+    .upsell-dialog__header{background:var(--lp-primary);color:var(--lp-white);padding:18px 22px;text-align:center}
+    .upsell-dialog__header h2{margin:0 0 6px;font-size:clamp(19px,4.5vw,23px);font-weight:900;line-height:1.2;color:var(--lp-cream)}
+    .upsell-dialog__header p{margin:0;font-size:14px;font-weight:500;line-height:1.45;color:rgba(255,252,247,0.92)}
+    .upsell-dialog__header strong{color:var(--lp-lime);font-weight:800}
+    .upsell-dialog__body{padding:18px 22px 22px}
+    .upsell-list{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:9px}
+    .upsell-list li{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:600;line-height:1.4;color:var(--lp-ink)}
+    .upsell-list svg{width:17px;height:17px;flex-shrink:0;margin-top:2px;color:var(--lp-check)}
+    .upsell-price-box{background:#EEF6EC;border:1px solid rgba(20,108,53,0.25);border-radius:12px;padding:13px 16px;text-align:center;margin-bottom:16px}
+    .upsell-price-box__label{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--lp-muted)}
+    .upsell-price-box__val{margin:2px 0;font-size:40px;font-weight:900;line-height:1.05;color:var(--lp-check)}
+    .upsell-price-box__sub{margin:0;font-size:13px;font-weight:700;color:var(--lp-primary)}
+    .upsell-decline{display:block;margin-top:14px;text-align:center;font-size:13px;font-weight:600;color:var(--lp-muted);text-decoration:underline;padding:6px 4px}
+    .upsell-decline:hover{color:var(--lp-ink)}
     .mobile-sticky-cta{display:none}
 
     @media (max-width:980px){
@@ -721,10 +737,7 @@
           <div class="plan-basic" id="basico">
             <h3 class="plan-basic__title">Plano Básico</h3>
 
-            <div class="plan-covers-basic">
-              <img src="images/capa-receitas-35.webp" alt="Capa 35 Receitas de Tapioca da Dona Rosa" loading="lazy" width="380" height="571" decoding="async" fetchpriority="low">
-              <img src="images/capa-tapioca-fit.webp" alt="Capa bônus Tapioca FIT" loading="lazy" width="320" height="480" decoding="async" fetchpriority="low">
-            </div>
+            <img class="plan-basic__banner" src="images/banner-plano-basico.webp" alt="35 Receitas de Tapioca + Bônus e-book Tapioca FIT" loading="lazy" width="720" height="360" decoding="async" fetchpriority="low">
 
             <ul class="plan-list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>35 Receitas de Tapioca da Dona Rosa.</span></li>
@@ -738,7 +751,7 @@
             <p class="plan-price">R$ 14,90</p>
             <p class="plan-installments">pagamento único • produto digital</p>
 
-            <a id="lowticket3" href="https://pay.cakto.com.br/wk2agkg_1197601" target="_blank" rel="noopener noreferrer" class="btn-cta btn-cta--full checkout-link" data-plan="Plano Básico - 35 Receitas de Tapioca" data-value="14.90">
+            <a id="lowticket3" href="https://pay.cakto.com.br/wk2agkg_1197601" target="_blank" rel="noopener noreferrer" class="btn-cta btn-cta--full checkout-link" data-plan="Plano Básico - 35 Receitas de Tapioca" data-value="14.90" data-upsell-trigger="true">
               <span>QUERO O PLANO BÁSICO</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -988,6 +1001,41 @@
     <img id="dialogImage" src="" alt="Página ampliada do e-book">
   </dialog>
 
-  <script src="js/main.js?v=2" defer></script>
+  <!-- Modal de Upsell (Plano Básico -> Plano Completo) -->
+  <dialog id="upsellDialog" class="upsell-dialog" aria-labelledby="upsellModalTitle">
+    <div class="upsell-dialog__top">
+      ⚡ ESPERE! ANTES DE IR PARA O CHECKOUT
+      <button type="button" class="upsell-dialog__close" id="closeUpsell" aria-label="Fechar oferta">×</button>
+    </div>
+    <div class="upsell-dialog__header">
+      <h2 id="upsellModalTitle">Leve o Plano Completo com todos os materiais extras!</h2>
+      <p>Por apenas <strong>R$ 10,00 a mais</strong> que o Plano Básico, leve todas as opções organizadas para suas manhãs:</p>
+    </div>
+    <div class="upsell-dialog__body">
+      <ul class="upsell-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span><strong>35 Receitas de Tapioca da Dona Rosa</strong> (PDF)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Bônus #1: Tapioca FIT</strong> (2 massas alternativas + 6 recheios)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Extra #1: 30 Cafés da Manhã Prontos</strong></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Extra #2: 15 Tapiocas na Medida</strong></span></li>
+      </ul>
+
+      <div class="upsell-price-box">
+        <p class="upsell-price-box__label">Plano Completo por apenas</p>
+        <div class="upsell-price-box__val">R$ 24,90</div>
+        <p class="upsell-price-box__sub">Apenas R$ 10,00 a mais que o Plano Básico • Pagamento único</p>
+      </div>
+
+      <a href="https://pay.cakto.com.br/34p7yix" target="_blank" rel="noopener noreferrer" class="btn-cta btn-cta--full checkout-link" data-plan="Upsell Modal - Plano Completo - 35 Receitas de Tapioca" data-value="24.90">
+        <span>SIM! QUERO O PLANO COMPLETO</span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <a href="https://pay.cakto.com.br/wk2agkg_1197601" target="_blank" rel="noopener noreferrer" class="upsell-decline checkout-link" data-plan="Plano Básico - 35 Receitas de Tapioca" data-value="14.90">
+        Não, obrigado. Quero continuar apenas com o Plano Básico (R$ 14,90)
+      </a>
+    </div>
+  </dialog>
+
+  <script src="js/main.js?v=3" defer></script>
 </body>
 </html>

@@ -164,7 +164,16 @@
     pricingObserver.observe(pricingSection);
   }
 
-  // 4. Repasse de UTMs + InitiateCheckout no Meta Pixel
+  // 4. Modal de Upsell + Repasse de UTMs + InitiateCheckout no Meta Pixel
+  const upsellDialog = document.getElementById('upsellDialog');
+  const closeUpsellBtn = document.getElementById('closeUpsell');
+  if (upsellDialog && closeUpsellBtn) {
+    closeUpsellBtn.addEventListener('click', () => upsellDialog.close());
+    upsellDialog.addEventListener('click', (e) => {
+      if (e.target === upsellDialog) upsellDialog.close();
+    });
+  }
+
   const queryParams = new URLSearchParams(window.location.search);
   const hasParams = [...queryParams.keys()].length > 0;
 
@@ -179,7 +188,12 @@
       }
     }
 
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (e) => {
+      if (link.dataset.upsellTrigger === 'true' && upsellDialog && typeof upsellDialog.showModal === 'function') {
+        e.preventDefault();
+        upsellDialog.showModal();
+        return;
+      }
       if (typeof window.fbq === 'function') {
         const val = parseFloat(link.dataset.value || '14.90');
         const plan = link.dataset.plan || '35 Receitas de Tapioca';
