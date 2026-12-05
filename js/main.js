@@ -18,66 +18,83 @@
   const closeDialogBtn = document.getElementById('closePage');
 
   if (pageTrack && prevPageBtn && nextPageBtn) {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Duplica os cards para permitir loop infinito suave sem salto visual
+    const originalCards = Array.from(pageTrack.querySelectorAll('.page-card'));
+    if (!prefersReducedMotion && originalCards.length > 0) {
+      originalCards.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        pageTrack.appendChild(clone);
+      });
+    }
+
     const getStep = () => {
       const card = pageTrack.querySelector('.page-card');
       const gap = parseFloat(window.getComputedStyle(pageTrack).gap) || 24;
       return card ? card.getBoundingClientRect().width + gap : 440;
     };
 
+    const getHalfWidth = () => pageTrack.scrollWidth / 2;
+
+    let isPaused = false;
+    let resumeTimer = null;
+    let lastTime = 0;
+    let fractionalScroll = 0;
+    const speedPxPerSec = 42; // Deslize contínuo suave e legível
+
+    const pauseTemporarily = (ms) => {
+      isPaused = true;
+      if (resumeTimer) window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        isPaused = false;
+      }, ms);
+    };
+
     const scrollPages = (direction) => {
       const step = getStep();
-      if (direction > 0 && pageTrack.scrollLeft + pageTrack.clientWidth >= pageTrack.scrollWidth - 8) {
-        pageTrack.scrollTo({ left: 0, behavior: 'smooth' });
-      } else if (direction < 0 && pageTrack.scrollLeft <= 8) {
-        pageTrack.scrollTo({ left: pageTrack.scrollWidth, behavior: 'smooth' });
-      } else {
-        pageTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
+      pauseTemporarily(900);
+      const half = getHalfWidth();
+      if (direction < 0 && pageTrack.scrollLeft < step && half > 0) {
+        pageTrack.scrollLeft += half;
       }
+      pageTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
     };
 
-    // Autoplay suave do carrossel de páginas reais
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let autoSlideTimer = null;
-    let isPaused = false;
-
-    const startAutoSlide = () => {
-      if (prefersReducedMotion || autoSlideTimer) return;
-      autoSlideTimer = window.setInterval(() => {
-        if (!isPaused && !(pageDialog && pageDialog.open)) {
-          scrollPages(1);
-        }
-      }, 2800);
-    };
-
-    const stopAutoSlide = () => {
-      if (autoSlideTimer) {
-        window.clearInterval(autoSlideTimer);
-        autoSlideTimer = null;
-      }
-    };
-
-    const restartAutoSlide = () => {
-      stopAutoSlide();
-      startAutoSlide();
-    };
-
-    prevPageBtn.addEventListener('click', () => {
-      scrollPages(-1);
-      restartAutoSlide();
-    });
-    nextPageBtn.addEventListener('click', () => {
-      scrollPages(1);
-      restartAutoSlide();
-    });
+    prevPageBtn.addEventListener('click', () => scrollPages(-1));
+    nextPageBtn.addEventListener('click', () => scrollPages(1));
 
     pageTrack.addEventListener('mouseenter', () => { isPaused = true; });
     pageTrack.addEventListener('mouseleave', () => { isPaused = false; });
-    pageTrack.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
-    pageTrack.addEventListener('touchend', () => {
-      window.setTimeout(() => { isPaused = false; }, 3500);
+    pageTrack.addEventListener('touchstart', () => {
+      isPaused = true;
+      if (resumeTimer) window.clearTimeout(resumeTimer);
     }, { passive: true });
+    pageTrack.addEventListener('touchend', () => pauseTemporarily(2500), { passive: true });
 
-    startAutoSlide();
+    if (!prefersReducedMotion) {
+      const tick = (now) => {
+        if (!lastTime) lastTime = now;
+        const dt = Math.min((now - lastTime) / 1000, 0.1);
+        lastTime = now;
+
+        if (!isPaused && !(pageDialog && pageDialog.open)) {
+          fractionalScroll += speedPxPerSec * dt;
+          if (fractionalScroll >= 1) {
+            const delta = Math.floor(fractionalScroll);
+            fractionalScroll -= delta;
+            pageTrack.scrollLeft += delta;
+            const half = getHalfWidth();
+            if (half > 0 && pageTrack.scrollLeft >= half) {
+              pageTrack.scrollLeft -= half;
+            }
+          }
+        }
+        window.requestAnimationFrame(tick);
+      };
+      window.requestAnimationFrame(tick);
+    }
 
     if (pageDialog && dialogImage && closeDialogBtn) {
       pageTrack.querySelectorAll('.page-card button').forEach((btn) => {
