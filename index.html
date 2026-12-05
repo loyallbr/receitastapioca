@@ -75,15 +75,16 @@
 
     /* BLOCO 2 — CARROSSEL DE PÁGINAS REAIS + SLIDE DE SABORES */
     .showcase-section{background-color:var(--lp-cream);padding:56px 0 62px;overflow:hidden}
-    .pages-carousel-wrap{position:relative;max-width:1200px;margin:0 auto;padding:0 20px}
-    .pages-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 4px 18px;scrollbar-width:thin;scrollbar-color:var(--lp-terracotta) var(--lp-nude)}
-    .page-card{flex:0 0 248px;scroll-snap-align:start;margin:0;background:var(--lp-white);border-radius:14px;padding:10px;border:1px solid #E8D9C8;box-shadow:0 10px 26px rgba(90,51,30,0.1);transition:transform 0.25s ease,box-shadow 0.25s ease}
-    .page-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(90,51,30,0.16)}
+    .pages-carousel-wrap{position:relative;width:100%;max-width:100%;margin:0 auto;padding:0 24px}
+    .pages-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 4px 20px;scrollbar-width:none}
+    .pages-track::-webkit-scrollbar{display:none}
+    .page-card{flex:0 0 clamp(320px,31vw,460px);scroll-snap-align:start;margin:0;background:var(--lp-white);border-radius:14px;padding:0;overflow:hidden;border:1px solid #E2D1BE;box-shadow:0 12px 32px rgba(90,51,30,0.14);transition:transform 0.25s ease,box-shadow 0.25s ease}
+    .page-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(90,51,30,0.2)}
     .page-card button{width:100%;padding:0;display:block;cursor:zoom-in}
-    .page-card img{width:100%;border-radius:9px;aspect-ratio:2 / 3;object-fit:cover}
-    .page-card figcaption{text-align:center;font-size:14px;font-weight:700;color:var(--lp-ink);padding:10px 4px 2px}
-    .carousel-controls{display:flex;justify-content:center;gap:12px;margin-top:8px}
-    .carousel-btn{width:44px;height:44px;border-radius:50%;background:var(--lp-white);border:2px solid var(--lp-primary);color:var(--lp-primary);font-size:24px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:background-color 0.2s,color 0.2s,transform 0.2s}
+    .page-card img{width:100%;aspect-ratio:2 / 3;object-fit:cover;display:block}
+    .carousel-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+    .carousel-hint{font-size:14px;font-weight:600;color:var(--lp-muted)}
+    .carousel-btn{width:42px;height:42px;border-radius:50%;background:var(--lp-white);border:2px solid var(--lp-primary);color:var(--lp-primary);font-size:22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:background-color 0.2s,color 0.2s,transform 0.2s}
     .carousel-btn:hover{background:var(--lp-primary);color:var(--lp-white);transform:scale(1.06)}
 
     .recipes-marquee-title{text-align:center;font-size:clamp(16px,2.8vw,20px);font-weight:800;color:var(--lp-terracotta);margin:40px auto 16px;padding:0 20px;text-transform:uppercase;letter-spacing:0.04em}
@@ -271,6 +272,9 @@
     @media (max-width:700px){
       body{padding-bottom:84px}
       .hero{padding:24px 16px 46px}
+      .pages-carousel-wrap{padding:0 14px}
+      .pages-track{gap:16px}
+      .page-card{flex:0 0 84vw}
       .flavor-card{width:206px}
       .audience-cards,.bonuses-grid{grid-template-columns:1fr}
       .bonus-card__media img{max-width:200px}
@@ -392,62 +396,54 @@
         <div class="pages-track" id="pageTrack" aria-label="Carrossel de páginas reais do e-book">
           <figure class="page-card">
             <button type="button" aria-label="Ampliar página Tapioca de casa">
-              <img src="images/pagina-7-thumb.webp" data-full="images/pagina-7.webp" alt="Página 7: Tapioca de casa" loading="lazy" width="440" height="660" decoding="async" fetchpriority="low">
+              <img src="images/pagina-7.webp" data-full="images/pagina-7.webp" alt="Página 7: Tapioca de casa" loading="lazy" width="800" height="1200" decoding="async">
             </button>
-            <figcaption>Tapioca de casa</figcaption>
           </figure>
           <figure class="page-card">
             <button type="button" aria-label="Ampliar página Queijo coalho">
-              <img src="images/pagina-13-thumb.webp" data-full="images/pagina-13.webp" alt="Página 13: Queijo coalho" loading="lazy" width="440" height="660" decoding="async" fetchpriority="low">
+              <img src="images/pagina-13.webp" data-full="images/pagina-13.webp" alt="Página 13: Queijo coalho" loading="lazy" width="800" height="1200" decoding="async">
             </button>
-            <figcaption>Queijo coalho</figcaption>
           </figure>
           <figure class="page-card">
             <button type="button" aria-label="Ampliar página Carne de sol com queijo">
-              <img src="images/pagina-14-thumb.webp" data-full="images/pagina-14.webp" alt="Página 14: Carne de sol com queijo" loading="lazy" width="440" height="660" decoding="async" fetchpriority="low">
+              <img src="images/pagina-14.webp" data-full="images/pagina-14.webp" alt="Página 14: Carne de sol com queijo" loading="lazy" width="800" height="1200" decoding="async">
             </button>
-            <figcaption>Carne de sol com queijo</figcaption>
           </figure>
           <figure class="page-card">
             <button type="button" aria-label="Ampliar página Frango com requeijão">
-              <img src="images/pagina-15-thumb.webp" data-full="images/pagina-15.webp" alt="Página 15: Frango com requeijão" loading="lazy" width="440" height="660" decoding="async" fetchpriority="low">
+              <img src="images/pagina-15.webp" data-full="images/pagina-15.webp" alt="Página 15: Frango com requeijão" loading="lazy" width="800" height="1200" decoding="async">
             </button>
-            <figcaption>Frango com requeijão</figcaption>
           </figure>
           <figure class="page-card">
             <button type="button" aria-label="Ampliar página Ovo com queijo">
-              <img src="images/pagina-17-thumb.webp" data-full="images/pagina-17.webp" alt="Página 17: Ovo com queijo" loading="lazy" width="440" height="660" decoding="async" fetchpriority="low">
+              <img src="images/pagina-17.webp" data-full="images/pagina-17.webp" alt="Página 17: Ovo com queijo" loading="lazy" width="800" height="1200" decoding="async">
             </button>
-            <figcaption>Ovo com queijo</figcaption>
           </figure>
           <figure class="page-card">
             <button type="button" aria-label="Ampliar página Coco com leite condensado">
-              <img src="images/pagina-19-thumb.webp" data-full="images/pagina-19.webp" alt="Página 19: Coco com leite condensado" loading="lazy" width="440" height="660" decoding="async" fetchpriority="low">
+              <img src="images/pagina-19.webp" data-full="images/pagina-19.webp" alt="Página 19: Coco com leite condensado" loading="lazy" width="800" height="1200" decoding="async">
             </button>
-            <figcaption>Coco com leite condensado</figcaption>
           </figure>
           <figure class="page-card">
             <button type="button" aria-label="Ampliar página Banana com canela">
-              <img src="images/pagina-20-thumb.webp" data-full="images/pagina-20.webp" alt="Página 20: Banana com canela" loading="lazy" width="440" height="660" decoding="async" fetchpriority="low">
+              <img src="images/pagina-20.webp" data-full="images/pagina-20.webp" alt="Página 20: Banana com canela" loading="lazy" width="800" height="1200" decoding="async">
             </button>
-            <figcaption>Banana com canela</figcaption>
           </figure>
           <figure class="page-card">
             <button type="button" aria-label="Ampliar página Goiabada com queijo">
-              <img src="images/pagina-21-thumb.webp" data-full="images/pagina-21.webp" alt="Página 21: Goiabada com queijo" loading="lazy" width="440" height="660" decoding="async" fetchpriority="low">
+              <img src="images/pagina-21.webp" data-full="images/pagina-21.webp" alt="Página 21: Goiabada com queijo" loading="lazy" width="800" height="1200" decoding="async">
             </button>
-            <figcaption>Goiabada com queijo</figcaption>
           </figure>
           <figure class="page-card">
             <button type="button" aria-label="Ampliar página Chocolate">
-              <img src="images/pagina-22-thumb.webp" data-full="images/pagina-22.webp" alt="Página 22: Chocolate" loading="lazy" width="440" height="660" decoding="async" fetchpriority="low">
+              <img src="images/pagina-22.webp" data-full="images/pagina-22.webp" alt="Página 22: Chocolate" loading="lazy" width="800" height="1200" decoding="async">
             </button>
-            <figcaption>Chocolate</figcaption>
           </figure>
         </div>
 
         <div class="carousel-controls">
           <button type="button" class="carousel-btn" id="prevPage" aria-label="Voltar páginas">‹</button>
+          <span class="carousel-hint">Toque em uma página para ampliar</span>
           <button type="button" class="carousel-btn" id="nextPage" aria-label="Avançar páginas">›</button>
         </div>
       </div>
@@ -1036,6 +1032,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>

@@ -20,7 +20,8 @@
   if (pageTrack && prevPageBtn && nextPageBtn) {
     const getStep = () => {
       const card = pageTrack.querySelector('.page-card');
-      return card ? card.getBoundingClientRect().width + 18 : 266;
+      const gap = parseFloat(window.getComputedStyle(pageTrack).gap) || 24;
+      return card ? card.getBoundingClientRect().width + gap : 440;
     };
 
     const scrollPages = (direction) => {
