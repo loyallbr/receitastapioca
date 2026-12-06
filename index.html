@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="preload" as="image" href="images/hero-mockup-leque-520.webp" imagesrcset="images/hero-mockup-leque-520.webp 520w, images/hero-mockup-leque.webp 960w" imagesizes="(max-width: 560px) 94vw, 720px" fetchpriority="high">
+  <link rel="preload" as="image" href="images/mockup-principal-paginas-520.webp" imagesrcset="images/mockup-principal-paginas-520.webp 520w, images/mockup-principal-paginas.webp 860w" imagesizes="(max-width: 560px) 94vw, 620px" fetchpriority="high">
   <link rel="apple-touch-icon" href="images/logo-receitas-tapioca.webp">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235A331E'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%238AE024' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
@@ -54,8 +54,8 @@
     .hero__logo{height:44px;width:auto;object-fit:contain}
     .hero__title{margin:0 0 14px;max-width:820px;font-size:clamp(21px,4.1vw,36px);font-weight:900;line-height:1.18;letter-spacing:-0.015em;color:var(--lp-cream);text-transform:uppercase}
     .hero__subtitle{margin:0 0 22px;max-width:740px;font-size:clamp(14px,2.6vw,19px);font-weight:800;line-height:1.32;color:var(--lp-lime);text-transform:uppercase}
-    .hero__media{width:100%;max-width:740px;margin:6px auto 24px;display:flex;justify-content:center}
-    .hero__product{width:100%;max-width:720px;height:auto}
+    .hero__media{width:100%;max-width:640px;margin:6px auto 24px;display:flex;justify-content:center}
+    .hero__product{width:100%;max-width:620px;height:auto}
     .hero__desc{margin:0 0 22px;max-width:680px;font-size:clamp(15px,2.4vw,18px);font-weight:500;line-height:1.6;color:rgba(255,252,247,0.93)}
     .hero__desc strong{color:var(--lp-cream);font-weight:800}
     .hero__badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px}
@@ -99,9 +99,9 @@
     /* BLOCO 3 — O QUE VOCÊ ENCONTRA (2 COLUNAS: FOTO + 4 CARDS BRANCOS) */
     .benefits-section{background-color:var(--lp-primary);padding:60px 20px 68px}
     .benefits-grid{display:grid;grid-template-columns:0.95fr 1.15fr;gap:36px;align-items:center}
-    .benefits-photo-card{background:var(--lp-cream);border-radius:18px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,0.28)}
-    .benefits-photo-card img{width:100%;border-radius:12px;aspect-ratio:4 / 3;object-fit:cover}
-    .benefits-photo-caption{padding:12px 10px 4px;margin:0;text-align:center;font-size:14px;font-weight:700;color:var(--lp-primary)}
+    .benefits-photo-card{background:transparent;border-radius:18px;padding:8px;box-shadow:none;display:flex;flex-direction:column;align-items:center}
+    .benefits-photo-card img{width:100%;max-width:460px;height:auto}
+    .benefits-photo-caption{padding:12px 10px 4px;margin:0;text-align:center;font-size:14px;font-weight:700;color:var(--lp-nude)}
     .benefits-list{display:flex;flex-direction:column;gap:16px}
     .benefit-card{display:flex;align-items:flex-start;gap:15px;background:var(--lp-cream);border-radius:var(--radius-md);padding:20px 22px;box-shadow:0 8px 24px rgba(0,0,0,0.14)}
     .check-circle-icon{width:32px;height:32px;flex-shrink:0;margin-top:2px}
@@ -130,7 +130,7 @@
     .lime-pill{display:inline-flex;align-items:center;gap:7px;background-color:var(--lp-lime);color:#132818;font-size:14px;font-weight:800;text-transform:uppercase;padding:8px 22px;border-radius:var(--radius-pill);margin-bottom:28px}
     .deliverables-box{max-width:660px;margin:0 auto;background-color:var(--lp-primary);color:var(--lp-white);border-radius:var(--radius-lg);padding:34px 30px;box-shadow:0 18px 42px rgba(31,21,14,0.25)}
     .deliverables-box h3{margin:0 0 22px;font-size:clamp(20px,3.4vw,26px);font-weight:800;line-height:1.2}
-    .deliverables-cover{width:230px;margin:0 auto 26px;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,0.42)}
+    .deliverables-cover{width:100%;max-width:400px;margin:0 auto 24px;border-radius:0;box-shadow:none}
     .check-list{list-style:none;padding:0;margin:0;text-align:left;display:flex;flex-direction:column;gap:12px}
     .check-list li{display:flex;align-items:flex-start;gap:11px;font-size:clamp(14px,2.2vw,16px);font-weight:500;line-height:1.45;color:rgba(255,252,247,0.95)}
     .check-list svg{width:20px;height:20px;flex-shrink:0;margin-top:2px;color:var(--lp-lime)}
@@ -147,7 +147,7 @@
     .bonus-card{background:var(--lp-cream);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:left;box-shadow:0 18px 42px rgba(0,0,0,0.35)}
     .bonus-card__media{background:var(--lp-cream-soft);padding:16px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:12px}
     .bonus-tag{align-self:flex-start;background:var(--lp-lime);color:#132818;font-size:12px;font-weight:900;padding:5px 12px;border-radius:var(--radius-pill);text-transform:uppercase}
-    .bonus-card__media img{width:100%;max-width:175px;aspect-ratio:2 / 3;object-fit:cover;border-radius:8px;box-shadow:0 10px 22px rgba(90,51,30,0.24)}
+    .bonus-card__media img{width:100%;max-width:210px;height:auto;border-radius:0;box-shadow:none}
     .bonus-card__body{padding:18px;display:flex;flex-direction:column;flex:1}
     .bonus-card__body h3{margin:0 0 10px;font-size:17px;font-weight:800;line-height:1.25;color:var(--lp-ink)}
     .bonus-card__desc{display:flex;align-items:flex-start;gap:8px;margin-bottom:18px}
@@ -171,7 +171,7 @@
 
     .plan-basic{width:100%;max-width:390px;background:var(--lp-nude);border:1px solid var(--lp-nude-border);border-radius:var(--radius-md);padding:28px 24px;box-shadow:0 12px 30px rgba(90,51,30,0.12)}
     .plan-basic__title{margin:0 0 18px;text-align:center;font-size:24px;font-weight:900;text-transform:uppercase;color:var(--lp-ink)}
-    .plan-basic__banner{width:100%;border-radius:12px;margin:0 auto 20px;box-shadow:0 10px 24px rgba(31,21,14,0.18)}
+    .plan-basic__banner{width:100%;max-width:300px;border-radius:0;margin:0 auto 18px;box-shadow:none}
     .plan-list{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:10px}
     .plan-list li{display:flex;align-items:flex-start;gap:9px;font-size:15px;font-weight:600;line-height:1.4;color:var(--lp-ink)}
     .plan-list svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--lp-check)}
@@ -343,12 +343,12 @@
         <div class="hero__media">
           <img
             class="hero__product"
-            src="images/hero-mockup-leque-520.webp"
-            srcset="images/hero-mockup-leque-520.webp 520w, images/hero-mockup-leque.webp 960w"
-            sizes="(max-width: 560px) 94vw, 720px"
-            alt="35 Receitas de Tapioca da Dona Rosa — capa e páginas internas em PDF"
-            width="960"
-            height="587"
+            src="images/mockup-principal-paginas-520.webp"
+            srcset="images/mockup-principal-paginas-520.webp 520w, images/mockup-principal-paginas.webp 860w"
+            sizes="(max-width: 560px) 94vw, 620px"
+            alt="35 Receitas de Tapioca da Dona Rosa — caixa 3D e 5 páginas internas abertas"
+            width="860"
+            height="743"
             fetchpriority="high"
             decoding="async">
         </div>
@@ -482,7 +482,7 @@
 
         <div class="benefits-grid">
           <div class="benefits-photo-card">
-            <img src="images/hero-food.webp" alt="Tapioca caseira recheada sobre prato de cerâmica" loading="lazy" width="900" height="503" decoding="async" fetchpriority="low">
+            <img src="images/mockup-principal-paginas-520.webp" srcset="images/mockup-principal-paginas-520.webp 520w, images/mockup-principal-paginas.webp 860w" sizes="(max-width: 980px) 90vw, 460px" alt="Mockup 3D de 35 Receitas de Tapioca com páginas internas abertas" loading="lazy" width="860" height="743" decoding="async" fetchpriority="low">
             <p class="benefits-photo-caption">A mesma praticidade da tapioca, com muito mais possibilidades</p>
           </div>
 
@@ -613,7 +613,7 @@
 
         <div class="deliverables-box">
           <h3>Acesso imediato ao guia completo</h3>
-          <img class="deliverables-cover" src="images/capa-receitas-35.webp" alt="Capa do guia 35 Receitas de Tapioca da Dona Rosa" loading="lazy" width="380" height="571" decoding="async" fetchpriority="low">
+          <img class="deliverables-cover" src="images/mockup-principal-paginas-520.webp" alt="Mockup 3D de 35 Receitas de Tapioca da Dona Rosa com páginas internas" loading="lazy" width="520" height="449" decoding="async" fetchpriority="low">
 
           <ul class="check-list">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>35 Receitas de Tapioca da Dona Rosa em PDF</span></li>
@@ -657,7 +657,7 @@
           <article class="bonus-card">
             <div class="bonus-card__media">
               <span class="bonus-tag">BÔNUS #1</span>
-              <img src="images/capa-tapioca-fit.webp" alt="Capa do bônus Tapioca FIT" loading="lazy" width="320" height="480" decoding="async" fetchpriority="low">
+              <img src="images/box-tapioca-fit.webp" alt="Mockup 3D do bônus Tapioca FIT" loading="lazy" width="420" height="530" decoding="async" fetchpriority="low">
             </div>
             <div class="bonus-card__body">
               <h3>Tapioca FIT</h3>
@@ -676,7 +676,7 @@
           <article class="bonus-card">
             <div class="bonus-card__media">
               <span class="bonus-tag">EXTRA #1</span>
-              <img src="images/capa-01-30-cafes-da-manha-prontos.webp" alt="Capa do e-book 30 Cafés da Manhã Prontos" loading="lazy" width="380" height="570" decoding="async" fetchpriority="low">
+              <img src="images/box-30-cafes.webp" alt="Mockup 3D do e-book 30 Cafés da Manhã Prontos" loading="lazy" width="420" height="530" decoding="async" fetchpriority="low">
             </div>
             <div class="bonus-card__body">
               <h3>30 Cafés da Manhã Prontos</h3>
@@ -695,7 +695,7 @@
           <article class="bonus-card">
             <div class="bonus-card__media">
               <span class="bonus-tag">EXTRA #2</span>
-              <img src="images/capa-02-15-tapiocas-na-medida.webp" alt="Capa do e-book 15 Tapiocas na Medida" loading="lazy" width="380" height="570" decoding="async" fetchpriority="low">
+              <img src="images/box-15-tapiocas.webp" alt="Mockup 3D do e-book 15 Tapiocas na Medida" loading="lazy" width="420" height="530" decoding="async" fetchpriority="low">
             </div>
             <div class="bonus-card__body">
               <h3>15 Tapiocas na Medida</h3>
@@ -733,7 +733,7 @@
           <div class="plan-basic" id="basico">
             <h3 class="plan-basic__title">Plano Básico</h3>
 
-            <img class="plan-basic__banner" src="images/banner-plano-basico.webp" alt="35 Receitas de Tapioca + Bônus e-book Tapioca FIT" loading="lazy" width="720" height="360" decoding="async" fetchpriority="low">
+            <img class="plan-basic__banner" src="images/mockup-plano-basico-3d.webp" alt="Mockup 3D Plano Básico: 35 Receitas de Tapioca + Bônus Tapioca FIT" loading="lazy" width="560" height="453" decoding="async" fetchpriority="low">
 
             <ul class="plan-list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>35 Receitas de Tapioca da Dona Rosa.</span></li>
@@ -768,7 +768,7 @@
                 <p class="plan-complete__kicker">✓ TODOS OS MATERIAIS INCLUSOS</p>
                 <h4 class="plan-complete__name">35 Receitas + Bônus + Extras</h4>
 
-                <img class="plan-complete__mockup" src="images/hero-produto-tapioca-480.webp" alt="Composição completa 35 Receitas de Tapioca, Tapioca FIT, 30 Cafés da Manhã Prontos e 15 Tapiocas na Medida" loading="lazy" width="480" height="480" decoding="async" fetchpriority="low">
+                <img class="plan-complete__mockup" src="images/mockup-composicao-completa.webp" alt="Composição 3D completa: 35 Receitas de Tapioca, 5 páginas internas, Tapioca FIT, 30 Cafés da Manhã Prontos e 15 Tapiocas na Medida" loading="lazy" width="860" height="711" decoding="async" fetchpriority="low">
 
                 <ul class="plan-list">
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>35 Receitas de Tapioca da Dona Rosa.</span></li>
